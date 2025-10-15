@@ -1,0 +1,41 @@
+-- Create menu table
+CREATE TABLE IF NOT EXISTS menu (
+  id SERIAL PRIMARY KEY,
+  nama VARCHAR(255) NOT NULL,
+  kategori VARCHAR(100) NOT NULL,
+  harga DECIMAL(10, 2) NOT NULL,
+  deskripsi TEXT,
+  gambar TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Create reservasi table
+CREATE TABLE IF NOT EXISTS reservasi (
+  id SERIAL PRIMARY KEY,
+  nama VARCHAR(255) NOT NULL,
+  email VARCHAR(255) NOT NULL,
+  telepon VARCHAR(50) NOT NULL,
+  tanggal DATE NOT NULL,
+  jam TIME NOT NULL,
+  jumlah_orang INTEGER NOT NULL,
+  catatan TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Create saran table
+CREATE TABLE IF NOT EXISTS saran (
+  id SERIAL PRIMARY KEY,
+  nama VARCHAR(255) NOT NULL,
+  email VARCHAR(255) NOT NULL,
+  pesan TEXT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Create contact table
+CREATE TABLE IF NOT EXISTS contact (
+  id SERIAL PRIMARY KEY,
+  nama VARCHAR(255) NOT NULL,
+  email VARCHAR(255) NOT NULL,
+  pesan TEXT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
